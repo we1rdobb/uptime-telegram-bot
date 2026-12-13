@@ -7,6 +7,7 @@ A lightweight uptime monitor that checks websites and services on a schedule and
 - Checks a list of URLs every N seconds (HTTP status + timeouts)
 - Sends alerts via the Telegram Bot API (`sendMessage`)
 - Alerts only on **state changes** (down → up, up → down), so no spam
+- `/status` command replies with the current state of all resources (only to the owner's chat ID)
 - Secrets live in `.env`, not in the code (`.env` is git-ignored)
 - Runs in Docker with automatic restart (`restart: unless-stopped`)
 
@@ -61,6 +62,5 @@ Python 3.12 · requests · Telegram Bot API · Docker · Docker Compose
 
 ## Roadmap
 
-- `/status` command with the current state of all resources
 - Ping (ICMP) and TCP port checks for internal hosts
 - Response-time thresholds
