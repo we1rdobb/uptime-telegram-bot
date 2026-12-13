@@ -1,0 +1,6 @@
+services:
+  monitor:
+    build: .
+    container_name: uptime-monitor
+    env_file: .env
+    restart: unless-stopped
