@@ -15,6 +15,7 @@ API = f"https://api.telegram.org/bot{TOKEN}"
 # Потрібен, щоб надсилати повідомлення лише при ЗМІНІ стану, а не щохвилини.
 last_state = {}
 last_info = {}
+last_check_time = None  # коли завершилась остання перевірка (time.time())
 
 # Номер наступного оновлення від Telegram, щоб не обробляти одну команду двічі
 update_offset = None
@@ -46,6 +47,7 @@ def check(url):
 
 def run_checks():
     """Перевіряє всі ресурси й надсилає алерт, якщо стан змінився."""
+    global last_check_time
     for url in URLS:
         up, info = check(url)
         prev = last_state.get(url)
@@ -59,6 +61,8 @@ def run_checks():
         last_info[url] = info
         print(f"{url}: {'UP' if up else 'DOWN'} ({info})", flush=True)
 
+    last_check_time = time.time()
+
 
 def status_text():
     """Формує відповідь на команду /status."""
@@ -69,6 +73,10 @@ def status_text():
         up = last_state.get(url)
         icon = "🟢" if up else ("🔴" if up is False else "⚪")
         lines.append(f"{icon} {url} ({last_info.get(url, 'ще не перевірено')})")
+
+    ago = int(time.time() - last_check_time)
+    next_in = max(0, INTERVAL - ago)
+    lines.append(f"\n🕒 Перевірено {ago} с тому, наступна перевірка через ~{next_in} с")
     return "\n".join(lines)
 
 
